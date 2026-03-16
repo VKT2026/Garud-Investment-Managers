@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIF Cat III — Intern Entrance Test</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f2342;
+  --navy-mid: #1b3a6b;
+  --navy-light: #2e5fa3;
+  --gold: #c9a84c;
+  --gold-light: #f5e9c8;
+  --cream: #faf8f4;
+  --paper: #f4f1ea;
+  --ink: #1a1a1a;
+  --ink-muted: #5a5a5a;
+  --ink-faint: #9a9a9a;
+  --green: #2d6a4f;
+  --green-bg: #d8f3dc;
+  --red: #922b21;
+  --red-bg: #fde8e8;
+  --border: #ddd8ce;
+  --shadow: 0 2px 16px rgba(15,35,66,0.08);
+  --shadow-lg: 0 8px 40px rgba(15,35,66,0.14);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ─── Layout ─── */
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; }
+.container { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem; }
+.center { text-align: center; }
+
+/* ─── Header strip ─── */
+.top-bar {
+  background: var(--navy);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.top-bar .brand {
+  font-family: 'DM Serif Display', serif;
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+.top-bar .meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ─── Cards ─── */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+}
+.card-navy {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-decoration: none;
+}
+.btn:hover { background: var(--paper); border-color: #bbb; }
+.btn:active { transform: scale(0.98); }
+.btn-navy {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.btn-navy:hover { background: var(--navy-mid); border-color: var(--navy-mid); }
+.btn-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-gold:hover { background: #b8953e; }
+.btn-red { background: var(--red); border-color: var(--red); color: #fff; }
+.btn-red:hover { background: #7b2218; }
+.btn-lg { padding: 14px 36px; font-size: 1rem; border-radius: 10px; }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+/* ─── Form inputs ─── */
+.field { margin-bottom: 1rem; }
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+.field input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field input:focus {
+  border-color: var(--navy-mid);
+  box-shadow: 0 0 0 3px rgba(27,58,107,0.1);
+  background: #fff;
+}
+.field input[type=password] { letter-spacing: 0.15em; }
+
+/* ─── Landing ─── */
+.hero {
+  padding: 3rem 1.25rem 1.5rem;
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--navy);
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 1.25rem;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.4rem;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+.hero p {
+  color: var(--ink-muted);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.info-cell {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 0.75rem;
+  text-align: center;
+}
+.info-cell .val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.info-cell .lbl {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ─── Dot tracker ─── */
+.dot-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 1.25rem;
+}
+.dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--ink-faint);
+  transition: all 0.12s;
+  background: #fff;
+}
+.dot:hover { border-color: var(--navy-light); color: var(--navy-mid); }
+.dot.done { background: var(--navy-light); border-color: var(--navy-light); color: #fff; }
+.dot.cur { border-color: var(--gold); color: var(--gold); border-width: 2px; font-weight: 600; }
+.dot.cur.done { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+/* ─── Question card ─── */
+.q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.q-section-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy-light);
+  background: #e8f0fb;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.q-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+.q-text {
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--navy);
+  margin-bottom: 1.25rem;
+}
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: all 0.12s;
+  background: #fff;
+}
+.opt:hover { border-color: var(--navy-light); background: #f5f8ff; }
+.opt.sel {
+  border-color: var(--navy-mid);
+  background: #edf2fb;
+}
+.opt-key {
+  min-width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+  transition: all 0.12s;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.opt.sel .opt-key {
+  background: var(--navy-mid);
+  border-color: var(--navy-mid);
+  color: #fff;
+}
+.opt-text { font-size: 0.92rem; line-height: 1.55; padding-top: 2px; }
+
+/* ─── Progress bar ─── */
+.prog-wrap {
+  height: 3px;
+  background: var(--paper);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+.prog-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--navy-mid), var(--navy-light));
+  transition: width 0.35s ease;
+  border-radius: 2px;
+}
+
+/* ─── Timer ─── */
+.timer-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: var(--green-bg);
+  color: var(--green);
+  transition: all 0.3s;
+}
+.timer-pill.warn { background: #fff3cd; color: #8a6200; }
+.timer-pill.danger { background: var(--red-bg); color: var(--red); }
+
+/* ─── Nav row ─── */
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  gap: 8px;
+}
+
+/* ─── Submit confirm ─── */
+.submit-row {
+  text-align: center;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border);
+}
+
+/* ─── Done screen ─── */
+.done-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--green-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 2rem;
+}
+
+/* ─── Admin ─── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+.stat-box {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+.stat-val { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--navy); }
+.stat-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-top: 2px; }
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  color: var(--navy);
+  margin-bottom: 0.75rem;
+}
+
+/* ─── Table ─── */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 2px solid var(--border);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--cream); }
+
+/* ─── Chips ─── */
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.75rem; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 12px 4px 10px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+.chip-x { cursor: pointer; font-size: 1rem; line-height: 1; color: var(--ink-faint); }
+.chip-x:hover { color: var(--red); }
+
+/* ─── Badges ─── */
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.badge-pass { background: var(--green-bg); color: var(--green); }
+.badge-fail { background: var(--red-bg); color: var(--red); }
+
+/* ─── Error ─── */
+.err-msg { font-size: 0.82rem; color: var(--red); margin-top: 6px; display: none; }
+
+/* ─── Score reveal ─── */
+.score-reveal {
+  background: var(--navy);
+  border-radius: 14px;
+  padding: 2rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+.score-reveal .big { font-family: 'DM Serif Display', serif; font-size: 3.5rem; color: #fff; line-height: 1; }
+.score-reveal .pct { font-size: 1rem; color: rgba(255,255,255,0.6); margin: 4px 0 1rem; }
+
+/* ─── Admin top nav ─── */
+.admin-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.admin-nav h2 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--navy); }
+
+@media (max-width: 520px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .info-grid { grid-template-columns: repeat(3, 1fr); }
+  .hero h1 { font-size: 1.9rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR (shown during test) -->
+<div class="top-bar" id="top-bar" style="display:none">
+  <span class="brand">AIF Cat III &mdash; Intern Test</span>
+  <span id="timer-pill" class="timer-pill">45:00</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: LANDING
+══════════════════════════════════════════ -->
+<div class="page active" id="p-land">
+  <div class="hero">
+    <span class="hero-eyebrow">AIF Category III Fund</span>
+    <h1>Intern Entrance<br>Test</h1>
+    <p>Equity Markets &amp; Alternative Investments</p>
+    <div class="info-grid">
+      <div class="info-cell"><div class="val">30</div><div class="lbl">Questions</div></div>
+      <div class="info-cell"><div class="val">45</div><div class="lbl">Minutes</div></div>
+      <div class="info-cell"><div class="val">70%</div><div class="lbl">To pass</div></div>
+    </div>
+  </div>
+  <div class="container" style="padding-top:0;max-width:560px">
+    <div class="card">
+      <div class="section-title" style="font-size:0.95rem;margin-bottom:10px">Before you begin</div>
+      <ul style="font-size:0.88rem;color:var(--ink-muted);line-height:2;padding-left:1.1rem">
+        <li>Covers 4 sections: Equity Markets · AIF Regulations · Valuation · Portfolio</li>
+        <li>1 mark per question &nbsp;|&nbsp; No negative marking</li>
+        <li>Timer starts immediately — no pausing allowed</li>
+        <li>Your score is shared by the administrator only</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="field">
+        <label>Full name</label>
+        <input type="text" id="inp-name" placeholder="e.g. Rahul Mehta" autocomplete="name">
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Email address</label>
+        <input type="email" id="inp-email" placeholder="e.g. rahul@gmail.com" autocomplete="email">
+      </div>
+      <div class="err-msg" id="land-err"></div>
+    </div>
+    <div style="text-align:center;margin-top:0.5rem">
+      <button class="btn btn-navy btn-lg" onclick="startTest()">Begin Test &rarr;</button>
+    </div>
+    <div style="text-align:center;margin-top:1.5rem;padding-bottom:2rem">
+      <button class="btn" onclick="showPage('p-admin-login')" style="font-size:0.8rem;color:var(--ink-faint)">Admin login</button>
+      &nbsp;
+      <button class="btn" onclick="showPage('p-score')" style="font-size:0.8rem;color:var(--ink-faint)">Check my score</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: TEST
+══════════════════════════════════════════ -->
+<div class="page" id="p-test">
+  <div class="container" style="padding-top:1.25rem">
+    <div class="prog-wrap"><div class="prog-bar" id="prog" style="width:3%"></div></div>
+    <div class="dot-track" id="dots"></div>
+    <div class="card" style="margin-bottom:0.75rem">
+      <div class="q-meta">
+        <span class="q-section-tag" id="q-sec">—</span>
+        <span class="q-num" id="q-num">1 / 30</span>
+      </div>
+      <div class="q-text" id="q-txt"></div>
+      <div id="q-opts"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn" id="btn-prev" onclick="prevQ()">&#8592; Prev</button>
+      <button class="btn btn-navy" id="btn-next" onclick="nextQ()">Next &#8594;</button>
+    </div>
+    <div class="submit-row" id="sub-row" style="display:none">
+      <div style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:10px" id="sub-hint"></div>
+      <button class="btn btn-red btn-lg" onclick="confirmSubmit()">Submit Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: DONE
+══════════════════════════════════════════ -->
+<div class="page" id="p-done">
+  <div class="container" style="max-width:480px">
+    <div style="padding:3rem 0;text-align:center">
+      <div class="done-icon">✓</div>
+      <h2 style="font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--navy);margin-bottom:0.75rem">Test submitted!</h2>
+      <p style="color:var(--ink-muted);font-size:0.95rem;max-width:320px;margin:0 auto">Your responses have been recorded.<br>The administrator will contact you with next steps.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: SCORE CHECK
+══════════════════════════════════════════ -->
+<div class="page" id="p-score">
+  <div class="container" style="max-width:440px">
+    <div style="padding-top:2rem;margin-bottom:1.5rem">
+      <h2 style="font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--navy);margin-bottom:4px">Check your score</h2>
+      <p style="font-size:0.88rem;color:var(--ink-muted)">Enter the email you used during the test.</p>
+    </div>
+    <div class="card">
+      <div class="field" style="margin-bottom:0.75rem">
+        <label>Email address</label>
+        <input type="email" id="inp-score-email" placeholder="your@email.com">
+      </div>
+      <button class="btn btn-navy" style="width:100%;justify-content:center" onclick="checkScore()">View Score</button>
+      <div class="err-msg" id="score-err"></div>
+    </div>
+    <div id="score-result"></div>
+    <div style="text-align:center;margin-top:1rem">
+      <button class="btn" onclick="showPage('p-land')" style="font-size:0.8rem">&#8592; Back to home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: ADMIN LOGIN
+══════════════════════════════════════════ -->
+<div class="page" id="p-admin-login">
+  <div class="container" style="max-width:400px;padding-top:3rem">
+    <h2 style="font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--navy);margin-bottom:1.25rem">Admin login</h2>
+    <div class="card">
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="inp-pass" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')adminLogin()">
+      </div>
+      <button class="btn btn-navy" style="width:100%;justify-content:center" onclick="adminLogin()">Login</button>
+      <div class="err-msg" id="pass-err">Incorrect password. Please try again.</div>
+    </div>
+    <div style="text-align:center;margin-top:0.75rem">
+      <button class="btn" onclick="showPage('p-land')" style="font-size:0.8rem">&#8592; Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: ADMIN DASHBOARD
+══════════════════════════════════════════ -->
+<div class="page" id="p-admin">
+  <div class="container">
+    <div class="admin-nav">
+      <h2>Admin Dashboard</h2>
+      <div style="display:flex;gap:8px">
+        <button class="btn" onclick="renderAdmin()" style="font-size:0.8rem">&#8635; Refresh</button>
+        <button class="btn btn-red" onclick="showPage('p-land')" style="font-size:0.8rem">Exit</button>
+      </div>
+    </div>
+
+    <div class="stats-grid" id="stats-grid"></div>
+
+    <!-- Allowed emails -->
+    <div class="card">
+      <div class="section-title">Score access — allowed emails</div>
+      <p style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:0.75rem">Add an email below. That candidate can then visit <b>Check my score</b> on the home page to see their result.</p>
+      <div class="chip-row" id="chip-row"></div>
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <div style="flex:1">
+          <input type="email" id="inp-allowed" placeholder="candidate@email.com"
+            style="width:100%;padding:10px 13px;border-radius:8px;border:1.5px solid var(--border);background:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none"
+            onkeydown="if(event.key==='Enter')addAllowed()">
+        </div>
+        <button class="btn btn-navy" onclick="addAllowed()">Add</button>
+      </div>
+      <div class="err-msg" id="allow-err"></div>
+    </div>
+
+    <!-- Results table -->
+    <div class="card">
+      <div class="section-title">Candidate results</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th><th>Email</th><th>Score</th><th>%</th><th>Result</th><th>Time taken</th><th>Submitted</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+      <div id="no-res" style="text-align:center;padding:2rem;font-size:0.88rem;color:var(--ink-faint)">No submissions yet.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ──────────────────────────────────────────
+// DATA
+// ──────────────────────────────────────────
+const ADMIN_PASS = "AIF@2024admin";
+const SECTIONS = ["Equity Markets","AIF Regulations","Equity Valuation","Portfolio & Macro"];
+
+const ALL_QS = [
+  {s:0,q:"Which settlement cycle does NSE currently follow for equity trades?",o:["T+2","T+1","T+0","T+3"],a:1},
+  {s:0,q:"The NIFTY 50 index is weighted by:",o:["Equal weight","Price weight","Free-float market capitalization","Total market capitalization"],a:2},
+  {s:0,q:"Which exchange is the world's largest derivatives exchange by contract volume?",o:["BSE","CME","NSE","NYSE"],a:2},
+  {s:0,q:"A 'Golden Cross' in technical analysis refers to:",o:["RSI crossing above 70","50 DMA crossing above 200 DMA","MACD line crossing signal line","Price breaking above Bollinger upper band"],a:1},
+  {s:0,q:"SEBI mandates a market-wide circuit breaker when NIFTY 50 falls by:",o:["5%, 10%, 15%","10%, 15%, 20%","7%, 14%, 21%","8%, 12%, 20%"],a:1},
+  {s:0,q:"SENSEX tracks:",o:["Top 50 companies on NSE","Top 30 companies on BSE","Top 100 companies on NSE","Top 100 across BSE and NSE"],a:1},
+  {s:0,q:"Which NSE index covers large, mid, and small caps together?",o:["NIFTY 50","NIFTY 100","NIFTY 500","NIFTY Midcap 150"],a:2},
+  {s:0,q:"In the Indian market, an FPO refers to:",o:["A follow-on public offer by a listed company","Foreign Portfolio Offering","Fixed Price Offering","First Preference Offering"],a:0},
+  {s:0,q:"RSI above 70 typically indicates:",o:["Oversold conditions","Overbought conditions","Neutral market","Strong downtrend"],a:1},
+  {s:0,q:"Algo and HFT trading contributes approximately what share of Indian exchange volumes?",o:["10–20%","20–30%","30–40%","Over 50%"],a:3},
+  {s:1,q:"Minimum corpus required for a Category III AIF:",o:["Rs. 5 crore","Rs. 10 crore","Rs. 20 crore","Rs. 50 crore"],a:2},
+  {s:1,q:"Minimum investment by a single investor in a Category III AIF:",o:["Rs. 25 lakh","Rs. 50 lakh","Rs. 1 crore","Rs. 5 crore"],a:2},
+  {s:1,q:"Which AIF category permits leverage and short selling through derivatives?",o:["Category I","Category II","Category III","All categories"],a:2},
+  {s:1,q:"Maximum investors allowed in a single AIF scheme (excluding angel funds):",o:["100","500","1000","Unlimited"],a:2},
+  {s:1,q:"A 'High-Water Mark' means:",o:["Max historical NAV above which new performance fees are charged","The fund's annual target return","Maximum leverage permitted","Liquidation trigger level"],a:0},
+  {s:1,q:"AIF Category III funds are regulated by:",o:["RBI","IRDA","SEBI","Ministry of Finance"],a:2},
+  {s:1,q:"Typical carried interest in an AIF Category III fund:",o:["1–2% of AUM","5–7% of profits","10–20% of profits above hurdle rate","25–30% of gross profits"],a:2},
+  {s:1,q:"AIF Cat III funds can leverage up to how many times NAV via listed equity derivatives?",o:["1x","2x","3x","5x"],a:1},
+  {s:1,q:"Angel Funds under Category I AIF can have a maximum of how many investors?",o:["10","49","100","1000"],a:1},
+  {s:1,q:"AIF regulations in India came into effect under:",o:["SEBI Act 1992","SEBI AIF Regulations 2012","RBI Master Circular 2010","Companies Act 2013"],a:1},
+  {s:2,q:"Gordon Growth Model: Ke=12%, g=4%, D1=Rs.8. Stock price =",o:["Rs. 80","Rs. 100","Rs. 66.67","Rs. 200"],a:1},
+  {s:2,q:"Most appropriate multiple for banks and financial institutions:",o:["EV/EBITDA","P/E","P/B","EV/Sales"],a:2},
+  {s:2,q:"Enterprise Value (EV) is calculated as:",o:["Market Cap + Debt − Cash","Market Cap − Debt + Cash","Market Cap only","EBITDA × Multiple"],a:0},
+  {s:2,q:"A company with P/E of 30 and EPS growth of 15% has a PEG ratio of:",o:["0.5","1.0","2.0","4.5"],a:2},
+  {s:2,q:"WACC is the DCF discount rate because it represents:",o:["The risk-free rate","Blended required return for all capital providers","Cost of equity only","Expected market return"],a:1},
+  {s:2,q:"Best multiple for a high-growth startup with no current profits:",o:["P/E","EV/EBITDA","P/S or EV/Sales","P/B"],a:2},
+  {s:2,q:"In DCF, Terminal Value is typically calculated using:",o:["Book value method","Liquidation value","Gordon Growth Model or Exit Multiple","Historical cost"],a:2},
+  {s:2,q:"What does a PEG ratio below 1 typically suggest?",o:["Stock is overvalued","Stock may be undervalued relative to growth","Stock has negative earnings","Stock has high dividend yield"],a:1},
+  {s:2,q:"Book Value per Share equals:",o:["Market price of a share","Earnings per share","(Total Assets − Total Liabilities) / Shares outstanding","Annual dividend per share"],a:2},
+  {s:2,q:"Which valuation approach directly forecasts free cash flows and discounts them?",o:["Relative valuation","Comparable transaction analysis","DCF analysis","Sum-of-the-parts"],a:2},
+  {s:3,q:"Which risk CANNOT be eliminated through diversification?",o:["Unsystematic risk","Idiosyncratic risk","Systematic / Market risk","Company-specific risk"],a:2},
+  {s:3,q:"Sharpe Ratio formula:",o:["(Portfolio Return − Risk-Free Rate) / Std Dev","Portfolio Return / Std Dev","Alpha / Beta","Active Return / Tracking Error"],a:0},
+  {s:3,q:"Portfolio beta = 0.7. Market rises 10%. Expected portfolio move:",o:["10%","7%","14%","5%"],a:1},
+  {s:3,q:"Positive Alpha in a portfolio indicates:",o:["Higher beta than benchmark","Excess returns beyond what was expected given risk","Zero tracking error","Return equals the benchmark"],a:1},
+  {s:3,q:"VaR at 95% confidence means:",o:["You lose exactly 5% in 95% of scenarios","5% chance losses exceed the VaR figure","Maximum possible loss is capped at VaR","95% of daily returns are positive"],a:1},
+  {s:3,q:"Defensive sector in a rotation framework:",o:["Consumer Discretionary","Metals & Mining","FMCG and Utilities","Capital Goods"],a:2},
+  {s:3,q:"RBI's CPI inflation targeting band:",o:["2% to 4%","2% to 6%","3% to 7%","4% to 8%"],a:1},
+  {s:3,q:"'Maximum Drawdown' refers to:",o:["Highest single-day loss","Peak-to-trough decline in portfolio value","Average negative return over a year","VaR at 99% confidence"],a:1},
+  {s:3,q:"In risk parity, capital is allocated based on:",o:["Equal rupee amount per asset","Equal contribution to portfolio volatility","Highest expected return first","Market cap weight"],a:1},
+  {s:3,q:"The Sortino Ratio differs from Sharpe Ratio in that it uses:",o:["Total volatility","Upside deviation only","Downside deviation only","Beta instead of std dev"],a:2}
+];
+
+// ──────────────────────────────────────────
+// STATE
+// ──────────────────────────────────────────
+let testQs=[], answers=[], curQ=0, tickId=null, secsLeft=2700;
+let cName="", cEmail="";
+
+function store(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function load(k,def){ try{ const v=localStorage.getItem(k); return v!=null?JSON.parse(v):def; }catch(e){ return def; } }
+
+let subs   = load("aif3_subs", []);
+let allowed= load("aif3_allowed", []);
+
+// ──────────────────────────────────────────
+// NAVIGATION
+// ──────────────────────────────────────────
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const isTest = id==='p-test';
+  document.getElementById('top-bar').style.display = isTest?'flex':'none';
+  window.scrollTo(0,0);
+}
+
+// ──────────────────────────────────────────
+// TEST FLOW
+// ──────────────────────────────────────────
+function startTest(){
+  const nm=document.getElementById('inp-name').value.trim();
+  const em=document.getElementById('inp-email').value.trim();
+  const err=document.getElementById('land-err');
+  if(!nm){ err.textContent="Please enter your full name."; err.style.display='block'; return; }
+  if(!em||!/\S+@\S+\.\S+/.test(em)){ err.textContent="Please enter a valid email address."; err.style.display='block'; return; }
+  err.style.display='none';
+  cName=nm; cEmail=em;
+  // pick 30 random questions (all 4 sections, not derivatives)
+  testQs=[...ALL_QS].sort(()=>Math.random()-0.5).slice(0,30);
+  answers=new Array(30).fill(-1);
+  curQ=0; secsLeft=2700;
+  buildDots(); renderQ(); startTimer();
+  showPage('p-test');
+}
+
+function buildDots(){
+  const r=document.getElementById('dots'); r.innerHTML='';
+  for(let i=0;i<30;i++){
+    const d=document.createElement('div');
+    d.className='dot'; d.id='d'+i; d.textContent=i+1;
+    d.onclick=(()=>{const idx=i; return ()=>{curQ=idx;renderQ();}})();
+    r.appendChild(d);
+  }
+}
+
+function renderQ(){
+  const q=testQs[curQ];
+  document.getElementById('q-sec').textContent=SECTIONS[q.s];
+  document.getElementById('q-num').textContent=(curQ+1)+' / 30';
+  document.getElementById('q-txt').textContent=q.q;
+  document.getElementById('prog').style.width=((curQ+1)/30*100).toFixed(0)+'%';
+
+  const opts=document.getElementById('q-opts'); opts.innerHTML='';
+  q.o.forEach((opt,i)=>{
+    const d=document.createElement('div');
+    d.className='opt'+(answers[curQ]===i?' sel':'');
+    d.innerHTML=`<div class="opt-key">${String.fromCharCode(65+i)}</div><div class="opt-text">${opt}</div>`;
+    d.onclick=(()=>{const oi=i; return ()=>{answers[curQ]=oi; renderQ();}})();
+    opts.appendChild(d);
+  });
+
+  document.getElementById('btn-prev').disabled=(curQ===0);
+  document.getElementById('btn-next').style.display=curQ<29?'':'none';
+  document.getElementById('sub-row').style.display=curQ===29?'block':'none';
+  if(curQ===29){
+    const ua=answers.filter(a=>a<0).length;
+    document.getElementById('sub-hint').textContent=ua>0?`${ua} question(s) unanswered. You can still submit.`:'All questions answered. Ready to submit!';
+  }
+
+  for(let i=0;i<30;i++){
+    const d=document.getElementById('d'+i);
+    let cls='dot';
+    if(i===curQ) cls+=' cur';
+    if(answers[i]>=0) cls+=' done';
+    d.className=cls;
+  }
+}
+
+function prevQ(){ if(curQ>0){curQ--;renderQ();} }
+function nextQ(){ if(curQ<29){curQ++;renderQ();} }
+
+function startTimer(){
+  clearInterval(tickId);
+  tickId=setInterval(()=>{
+    secsLeft--;
+    const m=Math.floor(secsLeft/60), s=secsLeft%60;
+    const el=document.getElementById('timer-pill');
+    el.textContent=`${m}:${s.toString().padStart(2,'0')}`;
+    if(secsLeft<=300) el.className='timer-pill warn';
+    if(secsLeft<=60) el.className='timer-pill danger';
+    if(secsLeft<=0){ clearInterval(tickId); submitTest(); }
+  },1000);
+}
+
+function confirmSubmit(){
+  const ua=answers.filter(a=>a<0).length;
+  if(ua>0 && !confirm(`You have ${ua} unanswered question(s). Are you sure you want to submit?`)) return;
+  submitTest();
+}
+
+function submitTest(){
+  clearInterval(tickId);
+  const score=answers.reduce((acc,a,i)=>acc+(a===testQs[i].a?1:0),0);
+  const taken=2700-secsLeft;
+  subs=load("aif3_subs",[]);
+  subs.push({
+    name:cName, email:cEmail,
+    score, total:30,
+    pct:Math.round(score/30*100),
+    pass:score>=21,
+    mins:Math.floor(taken/60), secs:taken%60,
+    ts:new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})
+  });
+  store("aif3_subs",subs);
+  showPage('p-done');
+}
+
+// ──────────────────────────────────────────
+// SCORE CHECK
+// ──────────────────────────────────────────
+function checkScore(){
+  const em=document.getElementById('inp-score-email').value.trim().toLowerCase();
+  const err=document.getElementById('score-err');
+  const res=document.getElementById('score-result');
+  const al=load("aif3_allowed",[]).map(e=>e.toLowerCase());
+  const sb=load("aif3_subs",[]);
+  res.innerHTML='';
+  if(!al.includes(em)){
+    err.textContent="This email is not authorized to view scores. Please contact the administrator.";
+    err.style.display='block'; return;
+  }
+  const entry=[...sb].reverse().find(s=>s.email.toLowerCase()===em);
+  if(!entry){
+    err.textContent="No test submission found for this email address.";
+    err.style.display='block'; return;
+  }
+  err.style.display='none';
+  res.innerHTML=`
+    <div class="score-reveal">
+      <div style="font-size:0.8rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem">Your score</div>
+      <div class="big">${entry.score}<span style="font-size:1.5rem;opacity:0.5">/30</span></div>
+      <div class="pct">${entry.pct}% &nbsp;·&nbsp; ${entry.mins}m ${entry.secs}s</div>
+      <span class="badge ${entry.pass?'badge-pass':'badge-fail'}" style="font-size:0.88rem;padding:5px 16px">
+        ${entry.pass ? '✓ Pass — Shortlisted for interview' : '✗ Not cleared this time'}
+      </span>
+      <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:1rem">${entry.ts}</div>
+    </div>`;
+}
+
+// ──────────────────────────────────────────
+// ADMIN
+// ──────────────────────────────────────────
+function adminLogin(){
+  const p=document.getElementById('inp-pass').value;
+  const err=document.getElementById('pass-err');
+  if(p===ADMIN_PASS){ err.style.display='none'; renderAdmin(); showPage('p-admin'); }
+  else { err.style.display='block'; }
+}
+
+function renderAdmin(){
+  subs=load("aif3_subs",[]);
+  allowed=load("aif3_allowed",[]);
+  const total=subs.length, passed=subs.filter(s=>s.pass).length;
+  const avg=total?Math.round(subs.reduce((a,s)=>a+s.pct,0)/total):0;
+  document.getElementById('stats-grid').innerHTML=`
+    <div class="stat-box"><div class="stat-val">${total}</div><div class="stat-lbl">Submitted</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--green)">${passed}</div><div class="stat-lbl">Passed</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--red)">${total-passed}</div><div class="stat-lbl">Failed</div></div>
+    <div class="stat-box"><div class="stat-val">${avg}%</div><div class="stat-lbl">Avg score</div></div>
+  `;
+  renderChips();
+  const tbody=document.getElementById('results-body');
+  tbody.innerHTML='';
+  document.getElementById('no-res').style.display=total?'none':'block';
+  subs.slice().reverse().forEach(s=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td style="font-weight:500">${s.name}</td>
+      <td style="font-size:0.8rem;color:var(--ink-muted)">${s.email}</td>
+      <td><strong>${s.score}</strong>/30</td>
+      <td>${s.pct}%</td>
+      <td><span class="badge ${s.pass?'badge-pass':'badge-fail'}">${s.pass?'Pass':'Fail'}</span></td>
+      <td style="font-size:0.8rem;color:var(--ink-muted)">${s.mins}m ${s.secs}s</td>
+      <td style="font-size:0.78rem;color:var(--ink-faint)">${s.ts}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderChips(){
+  allowed=load("aif3_allowed",[]);
+  const r=document.getElementById('chip-row'); r.innerHTML='';
+  if(!allowed.length){ r.innerHTML='<span style="font-size:0.82rem;color:var(--ink-faint)">No emails added yet.</span>'; return; }
+  allowed.forEach((em,i)=>{
+    const c=document.createElement('div'); c.className='chip';
+    c.innerHTML=`<span>${em}</span><span class="chip-x" onclick="removeAllowed(${i})">×</span>`;
+    r.appendChild(c);
+  });
+}
+
+function addAllowed(){
+  const em=document.getElementById('inp-allowed').value.trim();
+  const err=document.getElementById('allow-err');
+  if(!em||!/\S+@\S+\.\S+/.test(em)){ err.textContent='Please enter a valid email address.'; err.style.display='block'; return; }
+  err.style.display='none';
+  allowed=load("aif3_allowed",[]);
+  if(!allowed.includes(em)){ allowed.push(em); store("aif3_allowed",allowed); }
+  document.getElementById('inp-allowed').value='';
+  renderChips();
+}
+
+function removeAllowed(i){
+  allowed=load("aif3_allowed",[]);
+  allowed.splice(i,1);
+  store("aif3_allowed",allowed);
+  renderChips();
+}
+</script>
+</body>
+</html>
